@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Film Genre Stats Analysis</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 0; background: #0f172a; color: #e5e7eb; }
+    header { padding: 1.5rem 1rem; text-align: center; background: #020617; box-shadow: 0 1px 0 rgba(15,23,42,0.9); }
+    h1 { margin: 0; font-size: 1.8rem; }
+    main { max-width: 960px; margin: 2rem auto; padding: 1.5rem; background: #020617; border-radius: 0.75rem; box-shadow: 0 20px 25px -5px rgba(15,23,42,0.8); }
+    .card { border: 1px solid #1f2937; border-radius: 0.75rem; padding: 1.25rem; background: #020617; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+    input[type="file"] { display: block; margin-bottom: 1rem; color: #e5e7eb; }
+    button { background: linear-gradient(to right, #6366f1, #ec4899); border: none; color: #fff; padding: 0.6rem 1.2rem; border-radius: 9999px; cursor: pointer; font-weight: 600; }
+    button:hover { opacity: 0.9; }
+    .messages { margin-bottom: 1rem; }
+    .message { background: #111827; border-radius: 0.5rem; padding: 0.75rem 1rem; margin-bottom: 0.5rem; border-left: 4px solid #6366f1; }
+    .figures { margin-top: 2rem; }
+    .figure-item { margin-bottom: 2rem; text-align: center; }
+    img { max-width: 100%; border-radius: 0.75rem; border: 1px solid #1f2937; background: #020617; }
+    footer { text-align: center; padding: 1rem 0 2rem; color: #9ca3af; font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Film Genre Stats Analysis</h1>
+    <p>Upload the film genre stats CSV and explore movies, grosses, and trends by genre.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <form method="POST" enctype="multipart/form-data">
+        <div class="messages">
+          {% with messages = get_flashed_messages() %}
+            {% if messages %}
+              {% for msg in messages %}
+                <div class="message">{{ msg }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+        </div>
+        <label for="file">Upload CSV file</label>
+        <input id="file" name="file" type="file" accept=".csv" required />
+        <button type="submit">Run Analysis</button>
+      </form>
+    </section>
+
+    {% if figures %}
+    <section class="figures">
+      <h2>Generated Visualizations</h2>
+      <div class="figure-item">
+        <h3>Movies per Year (Top Genres)</h3>
+        <img src="{{ url_for('figures', filename='movies_per_year_top_genres_stacked_bar.png') }}" alt="Movies per Year (Top Genres)" />
+      </div>
+      <div class="figure-item">
+        <h3>Inflation-Adjusted Gross by Year (Top Genres)</h3>
+        <img src="{{ url_for('figures', filename='gross_trend_top_genres.png') }}" alt="Gross Trend Top Genres" />
+      </div>
+      <div class="figure-item">
+        <h3>Tickets Sold vs Inflation-Adjusted Gross</h3>
+        <img src="{{ url_for('figures', filename='tickets_vs_gross_scatter.png') }}" alt="Tickets vs Gross Scatter" />
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    Built for exploring how genres, box office, and time interact in film datasets.
+  </footer>
+</body>
+</html>
